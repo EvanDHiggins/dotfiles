@@ -9,6 +9,8 @@
 
 :let mapleader = "\<space>"
 
+let g:python_host_prog='/usr/bin/python'
+
 " }}}
 
 " Plugin Loading {{{
@@ -24,17 +26,20 @@ Plug 'scrooloose/nerdtree'
 Plug 'tpope/vim-fugitive'
 Plug 'rust-lang/rust.vim'
 Plug 'raimondi/delimitMate'
+Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'liuchengxu/vista.vim'
+
 
 " pip3 install neovim
-Plug 'Shougo/deoplete.nvim', { 'do' : ':UpdateRemotePlugins' }
+"Plug 'Shougo/deoplete.nvim', { 'do' : ':UpdateRemotePlugins' }
 Plug 'ervandew/supertab'
 
 " pip install jedi
-Plug 'zchee/deoplete-jedi'
-Plug 'SirVer/ultisnips'
-Plug 'honza/vim-snippets'
+"Plug 'zchee/deoplete-jedi'
+"Plug 'SirVer/ultisnips'
+"Plug 'honza/vim-snippets'
 
-Plug 'sebastianmarkow/deoplete-rust'
+"Plug 'sebastianmarkow/deoplete-rust'
 
 call plug#end()
 
@@ -73,6 +78,8 @@ autocmd VimEnter * if argc() == 0 && !exists("s:std_in") | NERDTree | endif
 
 nnoremap <leader>ft :NERDTreeToggle<CR>
 
+let NERDTreeIgnore = ["__pycache__"]
+
 " }}}
 
 " Movement {{{
@@ -83,8 +90,10 @@ nnoremap <leader>ft :NERDTreeToggle<CR>
 
 :noremap <buffer> <silent> k gk
 :noremap <buffer> <silent> j gj
-:noremap <buffer> <silent> H g^
-:noremap <buffer> <silent> L g$
+"":noremap <buffer> <silent> H g^
+":noremap <buffer> <silent> L g$
+:noremap H g^
+:noremap L g$
 
 " }}}
 
@@ -101,6 +110,9 @@ nnoremap <leader>ft :NERDTreeToggle<CR>
 "Feels much more natural this way
 :set splitbelow
 :set splitright
+
+:nnoremap <leader>w= <C-W>=
+:nnoremap <leader>w| <C-W>\|
 " }}}
 
 " Normal Mode {{{
@@ -123,6 +135,15 @@ noremap - dd
 :noremap <leader>q :q<CR>
 "}}}
 
+" Vista {{{
+
+
+:noremap <leader>fv :Vista!!<CR>
+:noremap <leader>vf :Vista finder coc<CR>
+let g:vista_default_executive = 'coc'
+
+"}}}
+
 " Insert Mode {{{
 
 "Most important mapping ever, jk quits insert mode. Just mash j and k quicy
@@ -136,6 +157,8 @@ noremap - dd
 "Indents/Unindents selected text
 :vnoremap <left> <gv
 :vnoremap <right> >gv
+
+:vnoremap <C-j> :join<CR>
 
 " }}}
 
@@ -151,6 +174,13 @@ noremap - dd
 
 "Highlights column 80
 :set colorcolumn=80
+
+" }}}
+
+" Rust {{{
+
+" Run rust formatter when saving files.
+let g:rustfmt_autosave = 1
 
 " }}}
 

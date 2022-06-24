@@ -1,8 +1,11 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
+source ~/.secrets
+
 # Path to your oh-my-zsh installation.
 type tmuxifier 1>/dev/null && eval "$(tmuxifier init -)"
+alias blaze=bazel
 
 alias csserver="ssh eh169@csserver.evansville.edu"
 alias src="source ~/.zshrc; source ~/.zshenv; tmux source-file ~/.tmux.conf"
