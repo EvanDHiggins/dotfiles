@@ -9,11 +9,18 @@ alias blaze=bazel
 
 alias csserver="ssh eh169@csserver.evansville.edu"
 alias src="source ~/.zshrc; source ~/.zshenv; tmux source-file ~/.tmux.conf"
+alias hs="git status"
+alias hl="git --no-pager log --graph --oneline --all --decorate -n 5"
 
 if [[ $(uname) == 'Darwin' ]]; then
     alias vim='nvim'
     alias vi='nvim'
     alias vimdiff='nvim -d'
+fi
+
+if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
+    export PATH=/opt/homebrew/opt/ruby/bin:$PATH
+    export PATH=`gem environment gemdir`/bin:$PATH
 fi
 
 export PATH=$PATH:${HOME}/dotfiles/util

@@ -24,10 +24,14 @@ Plug 'vim-airline/vim-airline'
 Plug 'scrooloose/nerdcommenter'
 Plug 'scrooloose/nerdtree'
 Plug 'tpope/vim-fugitive'
-Plug 'rust-lang/rust.vim'
 Plug 'raimondi/delimitMate'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'liuchengxu/vista.vim'
+
+" Language Plugins
+Plug 'rust-lang/rust.vim'
+Plug 'ziglang/zig.vim'
+Plug 'zah/nim.vim'
 
 
 " pip3 install neovim
@@ -112,7 +116,7 @@ let NERDTreeIgnore = ["__pycache__"]
 :set splitright
 
 :nnoremap <leader>w= <C-W>=
-:nnoremap <leader>w| <C-W>\|
+":nnoremap <leader>w| <C-W>\|
 " }}}
 
 " Normal Mode {{{
