@@ -23,11 +23,8 @@ function osx-neovim-install {
     brew update
     brew install neovim tmux zsh ctags
 
-    # Install tmux with true color support
-    brew install https://raw.githubusercontent.com/choppsv1/homebrew-term24/master/tmux.rb
-
     brew install python3
-    pip3 install neovim
+    pip3 install pynvim
     nvim +UpdateRemotePlugins +qall
 
     VIM_BIN='nvim'
@@ -62,7 +59,7 @@ function main {
     link-dotfiles $SCRIPT_DIR
 
     echo "Configuring .oh-my-zsh..."
-    git clone git://github.com/robbyrussell/oh-my-zsh.git ${HOME}/.oh-my-zsh
+    git clone https://github.com/ohmyzsh/ohmyzsh.git ${HOME}/.oh-my-zsh
 
 
     echo "Initializing vim-plug"

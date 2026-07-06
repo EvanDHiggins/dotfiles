@@ -9,8 +9,6 @@
 
 :let mapleader = "\<space>"
 
-let g:python_host_prog='/usr/bin/python'
-
 " }}}
 
 " Plugin Loading {{{
@@ -33,44 +31,9 @@ Plug 'rust-lang/rust.vim'
 Plug 'ziglang/zig.vim'
 Plug 'zah/nim.vim'
 
-
-" pip3 install neovim
-"Plug 'Shougo/deoplete.nvim', { 'do' : ':UpdateRemotePlugins' }
-Plug 'ervandew/supertab'
-
-" pip install jedi
-"Plug 'zchee/deoplete-jedi'
-"Plug 'SirVer/ultisnips'
-"Plug 'honza/vim-snippets'
-
-"Plug 'sebastianmarkow/deoplete-rust'
-
 call plug#end()
 
 filetype plugin on
-
-" }}}
-
-" Deoplete {{{
-
-
-let g:deoplete#enable_at_startup = 1
-autocmd FileType python let g:SuperTabDefaultCompletionType = "<c-x><c-o>"
-let g:UltiSnipsExpandTrigger="<c-j>"
-inoremap <expr><TAB>  pumvisible() ? "\<C-n>" : "\<TAB>"
-
-" Prevent preview window from automatically showing up
-:nnoremap <leader>t :pclose<CR>
-":let g:deoplete#sources.python = ['ultisnips', 'buffer', 'jedi', 'file']
-
-" }}}
-
-" Ultisnips {{{
-
-let g:UltiSnipsSnippetDirectories = '~/.config/nvim/plugged/vim-snippets/snippets/'
-
-let g:deoplete#source#rust#racer_binary='/'
-let g:deoplete#sources#rust#rust_source_path='/'
 
 " }}}
 
@@ -92,10 +55,8 @@ let NERDTreeIgnore = ["__pycache__"]
 :noremap J 10j
 :noremap K 10k
 
-:noremap <buffer> <silent> k gk
-:noremap <buffer> <silent> j gj
-"":noremap <buffer> <silent> H g^
-":noremap <buffer> <silent> L g$
+:noremap <silent> k gk
+:noremap <silent> j gj
 :noremap H g^
 :noremap L g$
 
@@ -116,7 +77,6 @@ let NERDTreeIgnore = ["__pycache__"]
 :set splitright
 
 :nnoremap <leader>w= <C-W>=
-":nnoremap <leader>w| <C-W>\|
 " }}}
 
 " Normal Mode {{{
