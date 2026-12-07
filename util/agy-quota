@@ -1,0 +1,60 @@
+#!/bin/bash
+# Prints cached Antigravity model quota for tmux status-left and refreshes
+# asynchronously in the background when the cache is older than TTL_SECS.
+
+set -u
+
+PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
+
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
+CACHE_FILE="${CACHE_DIR}/agy-quota"
+LOCK_DIR="${CACHE_DIR}/agy-quota.lock"
+TTL_SECS=120
+LOCK_STALE_SECS=60
+
+mkdir -p "$CACHE_DIR"
+
+now=$(date +%s)
+
+if [ -s "$CACHE_FILE" ]; then
+  cat "$CACHE_FILE"
+  mtime=$(stat -f %m "$CACHE_FILE" 2>/dev/null || echo 0)
+  age=$((now - mtime))
+else
+  printf 'Gemini:--/-- Claude:--/--'
+  age=$TTL_SECS
+fi
+
+if [ "$age" -lt "$TTL_SECS" ]; then
+  exit 0
+fi
+
+# Clear stale lock if a previous background fetch died or hung.
+if [ -d "$LOCK_DIR" ]; then
+  lock_mtime=$(stat -f %m "$LOCK_DIR" 2>/dev/null || echo 0)
+  if [ $((now - lock_mtime)) -ge "$LOCK_STALE_SECS" ]; then
+    rmdir "$LOCK_DIR" 2>/dev/null || true
+  fi
+fi
+
+# Spawn a detached background refresh so tmux never blocks waiting on stdout/stderr.
+if mkdir "$LOCK_DIR" 2>/dev/null; then
+  (
+    trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' EXIT
+    json=$(agy usage --json 2>/dev/null) || exit 0
+    formatted=$(printf '%s' "$json" | jq -r '
+      (.command.data.groups // []) as $groups
+      | ([ $groups[]?.buckets[]? | {(.id): ((.remaining_fraction * 100) | round)} ] | add // {}) as $b
+      | if ($b["gemini-5h"] != null and $b["gemini-weekly"] != null and $b["3p-5h"] != null and $b["3p-weekly"] != null) then
+          "Gemini:\($b["gemini-5h"])%/\($b["gemini-weekly"])% Claude:\($b["3p-5h"])%/\($b["3p-weekly"])%"
+        else
+          empty
+        end
+    ' 2>/dev/null) || exit 0
+
+    if [ -n "$formatted" ]; then
+      tmp_file=$(mktemp "${CACHE_DIR}/agy-quota.XXXXXX") || exit 0
+      printf '%s' "$formatted" > "$tmp_file" && mv -f "$tmp_file" "$CACHE_FILE"
+    fi
+  ) </dev/null >/dev/null 2>&1 &
+fi
